@@ -23,10 +23,6 @@ pub struct Args {
     #[arg(long, short = 'r', global = true)]
     pub recursive: bool,
 
-    /// Use online mode (AI categorization)
-    #[arg(long, short = 'o', global = true)]
-    pub online: bool,
-
     /// Skip AI deep inspection for sub-categorization (faster)
     #[arg(long, global = true)]
     pub skip_deep_inspect: bool,

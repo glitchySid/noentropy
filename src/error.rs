@@ -14,9 +14,6 @@ pub enum AppError {
     #[error("TOML serialization error: {0}")]
     TomlSerializationError(String),
 
-    #[error("Gemini API error: {0}")]
-    GeminiError(#[from] crate::gemini::GeminiError),
-
     #[error("Path validation error: {0}")]
     PathValidationError(String),
 

@@ -99,12 +99,9 @@ impl Prompter {
         println!();
         println!(
             "Enter path to folder to organize (e.g., {}):",
-            &default_display.yellow()
+            default_display.yellow()
         );
-        println!(
-            "Or press Enter to use default: {}",
-            &default_display.green()
-        );
+        println!("Or press Enter to use default: {}", default_display.green());
         println!("Folder path: ");
 
         let mut attempts = 0;

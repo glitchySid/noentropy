@@ -1,9 +1,21 @@
-[package]
-name = "noentropy"
+[workspace.package]
 version = "1.0.4"
 edition = "2024"
 
-[dependencies]
+[workspace]
+members = ["crates/noentropy-cli",
+    "crates/noentropy-core", "crates/noentropy-files",
+    "crates/noentropy-settings",
+    "crates/noentropy-storage", "crates/noentropy-tui",
+]
+resolver = "3"
+
+[package]
+name = "noentropy"
+version.workspace = true
+edition.workspace = true
+
+[workspace.dependencies]
 blake3 = "1.5"
 clap = { version = "4.5.23", features = ["derive"] }
 colored = "3.0.0"
@@ -25,3 +37,16 @@ crossterm = "0.28.1"
 
 [dev-dependencies]
 tempfile = "3.15"
+
+[dependencies]
+noentropy-core = { path = "crates/noentropy-core" }
+noentropy-settings = { path = "crates/noentropy-settings" }
+noentropy-storage = { path = "crates/noentropy-storage" }
+noentropy-files = { path = "crates/noentropy-files" }
+noentropy-cli = { path = "crates/noentropy-cli" }
+noentropy-tui = { path = "crates/noentropy-tui" }
+
+clap.workspace = true
+env_logger.workspace = true
+tokio.workspace = true
+log.workspace = true

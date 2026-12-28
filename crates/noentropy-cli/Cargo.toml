@@ -1,0 +1,14 @@
+[package]
+name = "noentropy-cli"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap.workspace = true
+colored.workspace = true
+tokio.workspace = true
+
+noentropy-core = { path = "../noentropy-core" }
+noentropy-storage = { path = "../noentropy-storage" }
+noentropy-files = { path = "../noentropy-files" }
+noentropy-settings = { path = "../noentropy-settings" }

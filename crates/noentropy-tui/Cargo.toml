@@ -1,0 +1,15 @@
+[package]
+name = "noentropy-tui"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+crossterm.workspace = true
+ratatui.workspace = true
+tokio.workspace = true
+
+noentropy-core = { path = "../noentropy-core" }
+noentropy-storage = { path = "../noentropy-storage" }
+noentropy-files = { path = "../noentropy-files" }
+noentropy-settings = { path = "../noentropy-settings" }
+noentropy-cli = { path = "../noentropy-cli" }

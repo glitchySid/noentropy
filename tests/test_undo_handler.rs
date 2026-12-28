@@ -7,10 +7,10 @@
 //! - Dry run behavior
 //! - Successful undo operations
 
-use noentropy::cli::args::Command;
-use noentropy::cli::handlers::handle_undo;
-use noentropy::cli::path_utils::validate_and_normalize_path;
-use noentropy::storage::UndoLog;
+use noentropy_cli::args::Command;
+use noentropy_cli::handlers::handle_undo_with_log_path;
+use noentropy_cli::path_utils::validate_and_normalize_path;
+use noentropy_storage::UndoLog;
 use std::fs::{self, File};
 use std::path::{Path, PathBuf};
 use tempfile::TempDir;
@@ -69,7 +69,8 @@ async fn test_handle_undo_no_undo_log_exists() {
     let command = create_test_undo_command(false, None);
 
     // Don't create an undo log file - it should handle gracefully
-    let result = handle_undo(&command, dir_path).await;
+    let undo_log_path = dir_path.join("undo_log.json");
+    let result = handle_undo_with_log_path(&command, dir_path, undo_log_path).await;
 
     assert!(result.is_ok());
 }
@@ -85,7 +86,7 @@ async fn test_handle_undo_no_completed_moves() {
     undo_log.save(&undo_log_path).unwrap();
 
     let command = create_test_undo_command(false, None);
-    let result = handle_undo(&command, dir_path).await;
+    let result = handle_undo_with_log_path(&command, dir_path, undo_log_path).await;
 
     assert!(result.is_ok());
 }
@@ -115,7 +116,7 @@ async fn test_handle_undo_with_custom_path() {
 
     // Use custom path argument
     let command = create_test_undo_command(true, Some(custom_path.clone()));
-    let result = handle_undo(&command, custom_path).await;
+    let result = handle_undo_with_log_path(&command, custom_path, undo_log_path).await;
 
     assert!(result.is_ok());
 }
@@ -138,7 +139,7 @@ async fn test_handle_undo_dry_run_no_changes() {
 
     // Dry run should not actually undo
     let command = create_test_undo_command(true, None);
-    let result = handle_undo(&command, dir_path).await;
+    let result = handle_undo_with_log_path(&command, dir_path, undo_log_path).await;
 
     assert!(result.is_ok());
     // File should still be in Images directory (dry run)
@@ -164,7 +165,7 @@ async fn test_handle_undo_invalid_path() {
     // Use a non-existent path
     let invalid_path = dir_path.join("nonexistent_directory");
     let command = create_test_undo_command(false, Some(invalid_path.clone()));
-    let result = handle_undo(&command, invalid_path).await;
+    let result = handle_undo_with_log_path(&command, invalid_path, undo_log_path).await;
 
     // Should handle error gracefully and return Ok
     assert!(result.is_ok());
@@ -270,7 +271,7 @@ async fn test_handle_undo_multiple_moves_dry_run() {
 
     // Dry run
     let command = create_test_undo_command(true, None);
-    let result = handle_undo(&command, dir_path).await;
+    let result = handle_undo_with_log_path(&command, dir_path, undo_log_path).await;
 
     assert!(result.is_ok());
     // All destination files should still exist
@@ -308,7 +309,12 @@ async fn test_handle_undo_logs_saved() {
 
     // Run undo with --dry-run to test it doesn't fail on save
     let command = create_test_undo_command(true, None);
-    let result = handle_undo(&command, target_path).await;
+    let result = handle_undo_with_log_path(
+        &command,
+        target_path.clone(),
+        target_path.join("undo_log.json"),
+    )
+    .await;
 
     assert!(result.is_ok());
 }

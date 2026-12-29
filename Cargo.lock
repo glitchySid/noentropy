@@ -1042,6 +1042,7 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror 2.0.27",
+ "tokio",
  "toml",
 ]
 
@@ -1088,7 +1089,6 @@ name = "noentropy-tui"
 version = "0.1.0"
 dependencies = [
  "crossterm 0.28.1",
- "noentropy-cli",
  "noentropy-core",
  "noentropy-files",
  "noentropy-settings",

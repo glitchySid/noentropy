@@ -9,7 +9,7 @@
 
 use noentropy_cli::args::Command;
 use noentropy_cli::handlers::handle_undo_with_log_path;
-use noentropy_cli::path_utils::validate_and_normalize_path;
+use noentropy_core::path_utils::validate_and_normalize_path;
 use noentropy_storage::UndoLog;
 use std::fs::{self, File};
 use std::path::{Path, PathBuf};

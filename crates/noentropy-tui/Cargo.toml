@@ -12,4 +12,3 @@ noentropy-core = { path = "../noentropy-core" }
 noentropy-storage = { path = "../noentropy-storage" }
 noentropy-files = { path = "../noentropy-files" }
 noentropy-settings = { path = "../noentropy-settings" }
-noentropy-cli = { path = "../noentropy-cli" }

@@ -1,4 +1,4 @@
-use noentropy_cli::path_utils::validate_and_normalize_path;
+use noentropy_core::path_utils::validate_and_normalize_path;
 use noentropy_core::error::Result;
 use noentropy_files::duplicate::execute_delete_silent;
 use noentropy_files::execute_move_silent;
@@ -171,14 +171,7 @@ async fn run_event_loop(
             if handle.is_finished() {
                 match handle.await {
                     Ok(Ok(())) => {
-                        app.online_requested = true;
-                        app.online_available = true;
-                        app.offline = false;
                         app.status_message = "Online mode enabled ✓".to_string();
-                        if let Err(e) = app.config.clone().set_prefer_online_silent(true) {
-                            app.status_message =
-                                format!("Online mode ✓ (failed to save pref: {})", e);
-                        }
                     }
                     Ok(Err(e)) => {
                         app.status_message = format!("Online unavailable: {}", e);

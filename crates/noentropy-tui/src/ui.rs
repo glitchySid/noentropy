@@ -57,9 +57,6 @@ fn draw_tabs(frame: &mut Frame, app: &App, area: Rect) {
         .block(Block::default().borders(Borders::ALL).title("View"));
 
     frame.render_widget(tabs, area);
-
-    // Draw offline mode toggle
-    draw_offline_toggle(frame, app, area);
 }
 
 fn draw_main_content(frame: &mut Frame, app: &App, area: Rect) {
@@ -355,13 +352,6 @@ fn draw_progress_tab(frame: &mut Frame, app: &App, area: Rect) {
         ]),
         Line::from(vec![
             Span::styled("Mode: ", Style::default().fg(Color::Cyan)),
-            Span::raw(if app.offline {
-                "Offline"
-            } else if app.online_available {
-                "Online (AI)"
-            } else {
-                "Online (Unavailable)"
-            }),
         ]),
     ];
 
@@ -402,35 +392,11 @@ fn draw_status_bar(frame: &mut Frame, app: &App, area: Rect) {
     frame.render_widget(status, area);
 }
 
-fn draw_offline_toggle(frame: &mut Frame, app: &App, area: Rect) {
-    // Determine display text and style based on mode and availability
-    let (toggle_text, toggle_style) = if app.offline {
-        ("Offline Mode", Style::default().fg(Color::Green))
-    } else if app.online_available {
-        ("Online Mode ✓", Style::default().fg(Color::Green))
-    } else {
-        ("Online Mode ✗", Style::default().fg(Color::Yellow))
-    };
-
-    let toggle = Paragraph::new(toggle_text)
-        .style(toggle_style)
-        .block(Block::default().borders(Borders::ALL).title("Mode"));
-
-    // Position the toggle in the top-right corner
-    let toggle_area = Rect {
-        x: area.x + area.width - 20,
-        y: area.y,
-        width: 20,
-        height: 3,
-    };
-
-    frame.render_widget(toggle, toggle_area);
-}
 
 fn draw_help_bar(frame: &mut Frame, app: &App, area: Rect) {
     let help_text = match app.state {
         AppState::FileList => {
-            "[o] Organize  [t] Toggle mode  [Tab] Switch view  [j/k] Navigate  [q] Quit  [d] Duplicates"
+            "[o] Organize  [Tab] Switch view  [j/k] Navigate  [q] Quit  [d] Duplicates"
         }
         AppState::Fetching => "Fetching... Please wait",
         AppState::PlanReview => {

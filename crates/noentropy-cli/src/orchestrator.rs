@@ -1,7 +1,7 @@
 use crate::Args;
 use crate::Command;
 use crate::handlers::handle_offline_organization;
-use crate::path_utils::validate_and_normalize_path;
+use noentropy_core::path_utils::validate_and_normalize_path;
 use noentropy_core::error::Result;
 use noentropy_files::FileBatch;
 use noentropy_settings::config::Config;

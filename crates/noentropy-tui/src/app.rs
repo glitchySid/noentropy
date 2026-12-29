@@ -40,11 +40,7 @@ pub struct App {
     pub target_path: PathBuf,
     pub recursive: bool,
     pub dry_run: bool,
-    pub offline: bool,
 
-    // Online mode state
-    pub online_requested: bool,
-    pub online_available: bool,
 
     // File data
     pub batch: Option<FileBatch>,
@@ -74,7 +70,6 @@ pub struct App {
 impl App {
     pub fn new(config: Config, target_path: PathBuf, recursive: bool, dry_run: bool) -> Self {
         // Initialize offline-first based on config preference
-        let online_requested = config.prefer_online;
 
         Self {
             state: AppState::Scanning,
@@ -83,9 +78,6 @@ impl App {
             target_path,
             recursive,
             dry_run,
-            offline: !online_requested,
-            online_requested,
-            online_available: false,
             batch: None,
             plan: None,
             file_list_state: 0,

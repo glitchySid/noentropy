@@ -26,25 +26,8 @@ pub struct Config {
     pub download_folder: PathBuf,
     #[serde(default = "default_categories")]
     pub categories: Vec<String>,
-    #[serde(default = "default_deep_inspect")]
-    pub deep_inspect: bool,
-    #[serde(default = "default_offline_first")]
-    pub offline_first: bool,
-    #[serde(default = "default_prefer_online")]
-    pub prefer_online: bool,
 }
 
-fn default_deep_inspect() -> bool {
-    false
-}
-
-fn default_offline_first() -> bool {
-    true
-}
-
-fn default_prefer_online() -> bool {
-    false
-}
 
 impl Config {
     pub fn load() -> Result<Self> {
@@ -223,44 +206,6 @@ impl Default for Config {
             api_key: String::new(),
             download_folder: PathBuf::new(),
             categories: default_categories(),
-            deep_inspect: default_deep_inspect(),
-            offline_first: default_offline_first(),
-            prefer_online: default_prefer_online(),
         }
-    }
-}
-
-impl Config {
-    pub fn should_deep_inspect(&self, cli_skip: bool, cli_no_skip: bool) -> bool {
-        if cli_skip {
-            return false;
-        }
-        if cli_no_skip {
-            return true;
-        }
-        self.deep_inspect
-    }
-
-    pub fn should_use_online_mode(&self, cli_online: bool, cli_offline: bool) -> bool {
-        // CLI flags take highest priority
-        if cli_offline {
-            return false;
-        }
-        if cli_online {
-            return true;
-        }
-
-        // Then check user's preference from config
-        self.prefer_online
-    }
-
-    pub fn set_prefer_online(&mut self, prefer_online: bool) -> Result<()> {
-        self.prefer_online = prefer_online;
-        self.save()
-    }
-
-    pub fn set_prefer_online_silent(&mut self, prefer_online: bool) -> Result<()> {
-        self.prefer_online = prefer_online;
-        self.save_silent()
     }
 }

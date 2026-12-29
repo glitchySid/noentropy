@@ -7,8 +7,8 @@
 //! - Cache eviction
 //! - Cache persistence and loading
 
-use noentropy::models::{FileCategory, OrganizationPlan};
-use noentropy::storage::Cache;
+use noentropy_core::models::{FileCategory, OrganizationPlan};
+use noentropy_storage::Cache;
 use std::fs::{self, File};
 use std::io::Write;
 use std::path::Path;

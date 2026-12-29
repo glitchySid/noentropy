@@ -8,10 +8,10 @@
 //! - Undo log behavior
 //! - Helper function behavior
 
-use noentropy::cli::handlers::handle_offline_organization;
-use noentropy::files::FileBatch;
-use noentropy::models::{FileCategory, OrganizationPlan};
-use noentropy::storage::UndoLog;
+use noentropy_cli::handlers::handle_offline_organization;
+use noentropy_core::models::{FileCategory, OrganizationPlan};
+use noentropy_files::FileBatch;
+use noentropy_storage::UndoLog;
 use std::fs::{self, File};
 use std::path::{Path, PathBuf};
 use tempfile::TempDir;

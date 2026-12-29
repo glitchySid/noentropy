@@ -1,0 +1,16 @@
+[package]
+name = "noentropy-files"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tempfile = "3.15"
+colored.workspace = true
+blake3.workspace = true
+rayon.workspace = true
+walkdir.workspace = true
+string-interner.workspace = true
+serde_json.workspace = true
+noentropy-core = { path = "../noentropy-core" }
+noentropy-storage = { path = "../noentropy-storage" }
+noentropy-settings = { path = "../noentropy-settings" }

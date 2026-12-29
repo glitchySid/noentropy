@@ -2,13 +2,6 @@
 
 This guide covers different ways to install and set up NoEntropy on your system.
 
-## Prerequisites
-
-Before installing NoEntropy, ensure you have:
-
-- **Google Gemini API Key** - Get one at [https://ai.google.dev/](https://ai.google.dev/)
-- A folder full of unorganized files to clean up!
-
 ## Option 1: Download Pre-built Binary
 
 The easiest way to get started is to download a pre-built binary for your operating system.
@@ -68,16 +61,9 @@ You need to add the folder containing `noentropy` to your system's PATH so you c
 **Option A: User-level (recommended, no sudo required)**
 
 ```bash
-# Create local bin directory if it doesn't exist
 mkdir -p ~/.local/bin
-
-# Move the binary to a location in your PATH
 mv noentropy ~/.local/bin/
-
-# Add to PATH temporarily for this session
 export PATH="$HOME/.local/bin:$PATH"
-
-# Verify it works
 noentropy --help
 ```
 
@@ -98,49 +84,22 @@ source ~/.zshrc
 **Option B: System-wide (requires sudo)**
 
 ```bash
-# Move to system bin (requires sudo on most systems)
 sudo mv noentropy /usr/local/bin/
-
-# Verify it works
 noentropy --help
 ```
 
 #### Windows
 
-**🚀 Option A: Automatic Installation (Recommended)**
+**Option A: Automatic Installation (Recommended)**
 
-The easiest way to install NoEntropy on Windows is using our automated installer scripts:
-
-##### PowerShell Installer (Modern Windows)
 ```powershell
-# Download and run the installer
 Invoke-WebRequest -Uri "https://github.com/glitchySid/noentropy/releases/latest/download/install.ps1" -OutFile "install.ps1"
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
 .\install.ps1
-
-# Or run directly (if execution policy allows)
-powershell -Command "iwr -Uri 'https://github.com/glitchySid/noentropy/releases/latest/download/install.ps1' | iex"
 ```
 
-##### CMD Batch Installer (Legacy Windows)
-```cmd
-# Download and run the installer
-curl -L -o install.bat https://github.com/glitchySid/noentropy/releases/latest/download/install.bat
-install.bat
+Installer options:
 
-# Or using PowerShell in CMD
-powershell -Command "Invoke-WebRequest -Uri 'https://github.com/glitchySid/noentropy/releases/latest/download/install.bat' -OutFile 'install.bat'; install.bat"
-```
-
-**Installer Features:**
-- ✅ Automatically downloads the latest version
-- ✅ Installs to `C:\Program Files\NoEntropy` (or custom path)
-- ✅ Adds to PATH automatically
-- ✅ Creates uninstaller for easy removal
-- ✅ Detects existing installations
-- ✅ Works with user and system-level installations
-
-**Installer Options:**
 ```powershell
 # Install specific version
 .\install.ps1 -Version "1.0.4"
@@ -150,16 +109,9 @@ powershell -Command "Invoke-WebRequest -Uri 'https://github.com/glitchySid/noent
 
 # Force overwrite existing installation
 .\install.ps1 -Force
-
-# CMD installer options
-install.bat -version 1.0.4 -path "C:\NoEntropy" -force
 ```
 
----
-
 **Option B: Manual Installation**
-
-If you prefer manual installation or the automated installer doesn't work:
 
 1. **Download the Windows binary** from [releases](https://github.com/glitchySid/noentropy/releases)
 2. **Extract the archive** to get `noentropy.exe`
@@ -167,13 +119,8 @@ If you prefer manual installation or the automated installer doesn't work:
 
    **User-level (recommended):**
    ```powershell
-   # Create installation directory
    New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\AppData\Local\NoEntropy"
-
-   # Move the binary
    Move-Item -Path ".\noentropy.exe" -Destination "$env:USERPROFILE\AppData\Local\NoEntropy\"
-
-   # Add to PATH (User level)
    $path = [Environment]::GetEnvironmentVariable("PATH", "User")
    $newPath = "$path;$env:USERPROFILE\AppData\Local\NoEntropy"
    [Environment]::SetEnvironmentVariable("PATH", $newPath, "User")
@@ -181,10 +128,7 @@ If you prefer manual installation or the automated installer doesn't work:
 
    **System-wide (requires Administrator):**
    ```powershell
-   # Run PowerShell as Administrator
    Move-Item -Path ".\noentropy.exe" -Destination "C:\Program Files\NoEntropy\noentropy.exe"
-
-   # Add to system PATH
    $path = [Environment]::GetEnvironmentVariable("PATH", "Machine")
    $newPath = "$path;C:\Program Files\NoEntropy"
    [Environment]::SetEnvironmentVariable("PATH", $newPath, "Machine")
@@ -192,25 +136,6 @@ If you prefer manual installation or the automated installer doesn't work:
 
 4. **Restart your terminal** for PATH changes to take effect
 5. **Verify installation:** `noentropy --help`
-
----
-
-**🗑️ Uninstallation**
-
-**Automatic Uninstallation:**
-```powershell
-# Download and run uninstaller
-Invoke-WebRequest -Uri "https://github.com/glitchySid/noentropy/releases/latest/download/uninstall.ps1" -OutFile "uninstall.ps1"
-.\uninstall.ps1
-
-# Or run the uninstaller created during installation
-C:\Program Files\NoEntropy\uninstall.bat
-```
-
-**Manual Uninstallation:**
-1. Remove installation directory: `C:\Program Files\NoEntropy` (or your custom path)
-2. Remove from PATH (via System Properties → Environment Variables)
-3. Remove configuration files: `%APPDATA%\NoEntropy` and `%USERPROFILE%\.config\noentropy`
 
 ### Step 4: Verify Installation
 
@@ -250,7 +175,6 @@ The binary will be located at `target/release/noentropy`.
 
 **Linux/macOS:**
 ```bash
-# User-level installation
 mkdir -p ~/.local/bin
 cp target/release/noentropy ~/.local/bin/
 noentropy --help
@@ -258,28 +182,17 @@ noentropy --help
 
 **Windows:**
 ```powershell
-# Create installation directory
 New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\AppData\Local\NoEntropy"
-
-# Copy the binary
 Copy-Item -Path ".\target\release\noentropy.exe" -Destination "$env:USERPROFILE\AppData\Local\NoEntropy\"
-
-# Add to PATH (see Windows instructions above)
 ```
 
 ---
 
 ## First-Run Setup
 
-On first run, NoEntropy will guide you through an interactive setup process:
+On first run, NoEntropy will guide you through an interactive setup process if configuration is missing:
 
-### Interactive Setup
-
-NoEntropy provides an interactive setup if configuration is missing:
-
-- **Missing API key?** → You'll be prompted to enter it
 - **Missing download folder?** → You'll be prompted to specify it (with default suggestion)
-- **Both missing?** → You'll be guided through complete setup
 
 Configuration is automatically saved to:
 
@@ -301,26 +214,12 @@ nano ~/.config/noentropy/config.toml
 
 **Windows:**
 ```powershell
-# Create config directory
 New-Item -ItemType Directory -Force -Path "$env:APPDATA\NoEntropy"
-
-# Copy example config
 Copy-Item -Path ".\config.example.toml" -Destination "$env:APPDATA\NoEntropy\config.toml"
-
-# Edit with Notepad
 notepad "$env:APPDATA\NoEntropy\config.toml"
 ```
 
 See the [Configuration Guide](CONFIGURATION.md) for detailed configuration options.
-
----
-
-## Getting Your Gemini API Key
-
-1. Visit [Google AI Studio](https://ai.google.dev/)
-2. Sign in with your Google account
-3. Create a new API key
-4. Copy the key to your configuration file or enter it during interactive setup
 
 ---
 
@@ -337,7 +236,6 @@ If you see the help output, installation was successful!
 To test file organization:
 
 ```bash
-# Organize your downloads folder (or configured folder)
 noentropy --dry-run
 ```
 

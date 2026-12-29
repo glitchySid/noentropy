@@ -1,9 +1,3 @@
 /target
 .env
-apikey.txt
 .noentropy_cache.json
-.HACKATHON_REVIEW.md
-Agents.md
-.opencode
-.agents
-skills-lock.json

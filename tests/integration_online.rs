@@ -11,9 +11,9 @@
 //! - File reading for deep inspection
 //! - Integration between components
 
-use noentropy::files::{FileBatch, is_text_file, read_file_sample};
-use noentropy::models::{FileCategory, OrganizationPlan};
-use noentropy::storage::{Cache, UndoLog};
+use noentropy_core::models::{FileCategory, OrganizationPlan};
+use noentropy_files::{FileBatch, is_text_file, read_file_sample};
+use noentropy_storage::{Cache, UndoLog};
 use std::collections::HashMap;
 use std::fs::{self, File};
 use std::io::Write;
@@ -287,7 +287,7 @@ fn test_undo_log_directory_usage() {
 
 #[test]
 fn test_complete_offline_flow_dry_run() {
-    use noentropy::files::categorize_files_offline;
+    use noentropy_files::categorize_files_offline;
 
     let temp_dir = setup_test_directory(&[
         ("photo.jpg", b"image data"),

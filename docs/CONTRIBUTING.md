@@ -137,7 +137,6 @@ Documentation improvements are highly valued:
 
 - **Rust 2024 Edition** or later
 - **Git** for version control
-- **Google Gemini API Key** for testing (get one at [https://ai.google.dev/](https://ai.google.dev/))
 
 ### Setup Steps
 
@@ -165,7 +164,7 @@ Documentation improvements are highly valued:
 5. **Set up configuration** (for testing):
    ```bash
    cp config.example.toml ~/.config/noentropy/config.toml
-   # Edit config.toml with your API key and test folder
+   # Edit config.toml with your test folder
    ```
 
 6. **Verify installation**:
@@ -401,8 +400,8 @@ mod tests {
     fn test_parse_valid_config() {
         // Arrange
         let config_str = r#"
-            api_key = "test_key"
             download_folder = "/tmp/test"
+            categories = ["Images", "Documents", "Misc"]
         "#;
 
         // Act
@@ -411,7 +410,6 @@ mod tests {
         // Assert
         assert!(result.is_ok());
         let config = result.unwrap();
-        assert_eq!(config.api_key, "test_key");
         assert_eq!(config.download_folder, "/tmp/test");
     }
 

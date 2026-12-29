@@ -7,7 +7,7 @@
 //! - Successful canonicalization
 //! - Permission/access errors
 
-use noentropy::cli::path_utils::validate_and_normalize_path;
+use noentropy_core::path_utils::validate_and_normalize_path;
 use std::fs::{self, File};
 use std::path::Path;
 use tempfile::TempDir;

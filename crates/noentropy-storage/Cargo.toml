@@ -1,0 +1,10 @@
+[package]
+name = "noentropy-storage"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+blake3.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+noentropy-core = { path = "../noentropy-core" }

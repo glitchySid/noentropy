@@ -4,8 +4,7 @@ use std::fs;
 use std::path::PathBuf;
 
 use noentropy_core::error::Result;
-
-use super::prompt::Prompter;
+use crate::prompt::Prompter;
 
 pub fn default_categories() -> Vec<String> {
     vec![
@@ -22,7 +21,6 @@ pub fn default_categories() -> Vec<String> {
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct Config {
-    pub api_key: String,
     pub download_folder: PathBuf,
     #[serde(default = "default_categories")]
     pub categories: Vec<String>,
@@ -69,12 +67,6 @@ impl Config {
         Ok(())
     }
 
-    pub fn get_api_key() -> Result<String> {
-        match Self::load() {
-            Ok(config) => Ok(config.api_key),
-            Err(_) => Err("API key not configured".into()),
-        }
-    }
 
     pub fn get_download_folder() -> Result<PathBuf> {
         match Self::load() {
@@ -110,41 +102,7 @@ impl Config {
     }
 }
 
-pub fn get_or_prompt_api_key() -> Result<String> {
-    if let Ok(config) = Config::load()
-        && !config.api_key.is_empty()
-    {
-        return Ok(config.api_key);
-    }
 
-    println!();
-    println!("{}", "🔑 NoEntropy Configuration".bold().cyan());
-    println!("{}", "─────────────────────────────".cyan());
-
-    let api_key = Prompter::prompt_api_key()?;
-
-    let mut config = Config::load().unwrap_or_default();
-    config.api_key = api_key.clone();
-    config.save()?;
-
-    println!();
-    Ok(api_key)
-}
-
-pub fn change_and_prompt_api_key() -> Result<()> {
-    println!();
-    println!("{}", "🔑 NoEntropy Configuration".bold().cyan());
-    println!("{}", "─────────────────────────────".cyan());
-
-    let api_key = Prompter::prompt_api_key()?;
-
-    let mut config = Config::load().unwrap_or_default();
-    config.api_key = api_key;
-    config.save()?;
-
-    println!();
-    Ok(())
-}
 
 pub fn get_or_prompt_download_folder() -> Result<PathBuf> {
     if let Ok(config) = Config::load()
@@ -171,18 +129,6 @@ pub fn get_or_prompt_config() -> Result<Config> {
     let mut config = Config::load().unwrap_or_default();
     let mut needs_save = false;
 
-    // Check API key - now optional, user can skip and use offline mode
-    if config.api_key.is_empty() {
-        println!();
-        println!("{}", "🔑 NoEntropy Configuration".bold().cyan());
-        println!("{}", "─────────────────────────────".cyan());
-        println!();
-        println!("NoEntropy works in {} by default.", "offline mode".cyan());
-        println!("You can organize files using extension-based categorization without an API key.");
-        println!();
-        config.api_key = Prompter::prompt_api_key_optional()?;
-        needs_save = true;
-    }
 
     // Check download folder
     if config.download_folder.as_os_str().is_empty() || !config.download_folder.exists() {
@@ -203,7 +149,6 @@ pub fn get_or_prompt_config() -> Result<Config> {
 impl Default for Config {
     fn default() -> Self {
         Self {
-            api_key: String::new(),
             download_folder: PathBuf::new(),
             categories: default_categories(),
         }

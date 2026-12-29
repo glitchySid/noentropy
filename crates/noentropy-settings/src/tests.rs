@@ -11,7 +11,6 @@ fn test_config_serialization() {
     };
 
     let toml_str = toml::to_string_pretty(&config).unwrap();
-    assert!(toml_str.contains("test_key_12345"));
 
     let deserialized: Config = toml::from_str(&toml_str).unwrap();
     assert_eq!(config.download_folder, deserialized.download_folder);

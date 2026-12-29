@@ -4,37 +4,6 @@ This guide helps you solve common issues you might encounter while using NoEntro
 
 ## Configuration Issues
 
-### "API key not configured"
-
-**Problem**: NoEntropy cannot find your Gemini API key.
-
-**Solutions**:
-
-1. **Interactive Setup** (Recommended):
-   - Simply run NoEntropy and it will prompt you for your API key
-   - The configuration will be saved automatically
-
-2. **Manual Configuration**:
-   ```bash
-   mkdir -p ~/.config/noentropy
-   nano ~/.config/noentropy/config.toml
-   ```
-   
-   Add:
-   ```toml
-   api_key = "your_actual_api_key_here"
-   download_folder = "/home/user/Downloads"
-   ```
-
-3. **Use Change Key Flag**:
-   ```bash
-   ./noentropy --change-key
-   ```
-
-**Verify**: Run `./noentropy --dry-run` to test your configuration.
-
----
-
 ### "Download folder not configured"
 
 **Problem**: NoEntropy doesn't know which folder to organize.
@@ -49,7 +18,7 @@ This guide helps you solve common issues you might encounter while using NoEntro
    ```bash
    nano ~/.config/noentropy/config.toml
    ```
-   
+
    Add or update:
    ```toml
    download_folder = "/path/to/your/Downloads"
@@ -83,114 +52,6 @@ This guide helps you solve common issues you might encounter while using NoEntro
    ```bash
    nano ~/.config/noentropy/config.toml
    ```
-
----
-
-### "Invalid API key format"
-
-**Problem**: Your API key is incorrectly formatted or invalid.
-
-**Solutions**:
-
-1. **Get a new API key**:
-   - Visit [Google AI Studio](https://ai.google.dev/)
-   - Create a new API key
-   - Copy it exactly (including all characters)
-
-2. **Check for common issues**:
-   - No extra spaces before or after the key
-   - Key is enclosed in quotes in TOML file
-   - No line breaks within the key
-
-**Example of correct format**:
-```toml
-api_key = "AIzaSyDTEhAq414SHY094A5oy5lxNA0vhbY1O3k"
-```
-
----
-
-## API and Network Issues
-
-### "API rate limit exceeded"
-
-**Problem**: You're making too many requests to the Gemini API.
-
-**Solutions**:
-
-1. **Wait and retry**:
-   - Wait 5-10 minutes before trying again
-   - Rate limits reset over time
-
-2. **Reduce concurrency**:
-   ```bash
-   ./noentropy --max-concurrent 2
-   ```
-
-3. **Use caching**:
-   - NoEntropy caches results for 7 days
-   - Subsequent runs of same files won't hit API
-   - Cache is automatic, no configuration needed
-
-4. **Check API quota**:
-   - Visit [Google AI Studio](https://ai.google.dev/)
-   - Check your API usage and quotas
-   - Consider upgrading if you hit limits frequently
-
----
-
-### "Network error" or "Connection timeout"
-
-**Problem**: Cannot connect to Gemini API.
-
-**Solutions**:
-
-1. **Check internet connection**:
-   ```bash
-   ping google.com
-   ```
-
-2. **Verify API service status**:
-   - Check [Google Cloud Status](https://status.cloud.google.com/)
-   - Verify Gemini API is operational
-
-3. **Check firewall settings**:
-   - Ensure outbound HTTPS (port 443) is allowed
-   - Whitelist generativelanguage.googleapis.com if needed
-
-4. **Try with fewer files**:
-   - API timeout might be due to large batch
-   - Reduce `--max-concurrent` value
-   - Organize files in smaller batches
-
-5. **Check proxy settings**:
-   - If behind corporate proxy, configure proxy settings
-   - Some proxies block API calls
-
----
-
-### "Invalid API response" or "Failed to parse response"
-
-**Problem**: API returned unexpected or malformed data.
-
-**Solutions**:
-
-1. **Retry the operation**:
-   - Temporary API glitch might resolve itself
-   - Run NoEntropy again
-
-2. **Check API key validity**:
-   - API key might have been revoked
-   - Create a new API key
-
-3. **Clear cache and retry**:
-   ```bash
-   rm .noentropy_cache.json
-   ./noentropy
-   ```
-
-4. **Report issue**:
-   - If problem persists, it might be a bug
-   - Check [GitHub Issues](https://github.com/glitchySid/noentropy/issues)
 
 ---
 
@@ -249,7 +110,6 @@ api_key = "AIzaSyDTEhAq414SHY094A5oy5lxNA0vhbY1O3k"
    ```bash
    ./noentropy --dry-run
    ```
-   - This ensures files exist before actual move
 
 ---
 
@@ -268,59 +128,22 @@ api_key = "AIzaSyDTEhAq414SHY094A5oy5lxNA0vhbY1O3k"
 
 3. **Check for duplicates**:
    - You might have duplicate downloads
-   - Consider cleaning duplicates manually
+   - Use `noentropy duplicates`
 
 ---
 
-## Cache Issues
+### "No files could be categorized"
 
-### "Cache corrupted" or "Failed to read cache"
-
-**Problem**: Cache file is corrupted or malformed.
+**Problem**: All files in the target folder have unknown extensions.
 
 **Solutions**:
 
-1. **Delete cache file**:
+1. **Check file extensions**:
    ```bash
-   rm .noentropy_cache.json
+   ls -la /path/to/Downloads
    ```
 
-2. **Run NoEntropy again**:
-   - A new cache will be created automatically
-   - Files will be analyzed fresh via API
-
-3. **Prevent corruption**:
-   - Don't manually edit cache file
-   - Let NoEntropy manage cache automatically
-
----
-
-### "Cache not working" or "Too many API calls"
-
-**Problem**: Cache doesn't seem to reduce API calls.
-
-**Diagnosis**:
-
-Check if files are being modified:
-```bash
-ls -lt /path/to/Downloads | head
-```
-
-**Reasons cache might not work**:
-
-1. **Files are constantly changing**:
-   - If file modification time or size changes, cache is invalidated
-   - This is expected behavior
-
-2. **Cache expired**:
-   - Cache entries older than 7 days are removed
-   - Run organization more frequently
-
-3. **Cache deleted**:
-   - Check if `.noentropy_cache.json` exists in project root
-   - If not, cache will rebuild on next run
-
-**Solution**: This is often expected behavior, not a bug.
+2. Files with unknown extensions are skipped. NoEntropy categorizes by extension only.
 
 ---
 
@@ -395,7 +218,7 @@ ls -lt /path/to/Downloads | head
 2. **File deleted**: Destination file was deleted after organization
 3. **Disk space**: Not enough space at source location
 
-**Solution**: Check logs for specific error, then address the underlying cause.
+**Solution**: Check logs for the specific error, then address the underlying cause.
 
 ---
 

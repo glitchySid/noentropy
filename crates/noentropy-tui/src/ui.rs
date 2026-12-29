@@ -27,7 +27,7 @@ pub fn draw(frame: &mut Frame, app: &App) {
 }
 
 fn draw_title(frame: &mut Frame, area: Rect) {
-    let title = Paragraph::new("NoEntropy - AI File Organizer")
+    let title = Paragraph::new("NoEntropy - File Organizer")
         .style(
             Style::default()
                 .fg(Color::Cyan)
@@ -350,9 +350,6 @@ fn draw_progress_tab(frame: &mut Frame, app: &App, area: Rect) {
                 "No"
             }),
         ]),
-        Line::from(vec![
-            Span::styled("Mode: ", Style::default().fg(Color::Cyan)),
-        ]),
     ];
 
     let stats_widget = Paragraph::new(stats)
@@ -399,9 +396,7 @@ fn draw_help_bar(frame: &mut Frame, app: &App, area: Rect) {
             "[o] Organize  [Tab] Switch view  [j/k] Navigate  [q] Quit  [d] Duplicates"
         }
         AppState::Fetching => "Fetching... Please wait",
-        AppState::PlanReview => {
-            "[c] Confirm  [t] Toggle mode  [Tab] Switch view  [j/k] Navigate  [q] Quit"
-        }
+        AppState::PlanReview => "[c] Confirm  [Tab] Switch view  [j/k] Navigate  [q] Quit",
         AppState::Moving => "Moving files... Please wait",
         AppState::Done => "[q] Quit  [r] Restart",
         AppState::Error(_) => "[q] Quit  [r] Retry",

@@ -10,7 +10,7 @@ pub enum AppState {
     Scanning,
     /// Displaying file list, waiting for user to start organization
     FileList,
-    /// Fetching AI categorization
+    /// Categorizing files
     Fetching,
     /// Showing the organization plan for confirmation
     PlanReview,
@@ -69,8 +69,6 @@ pub struct App {
 
 impl App {
     pub fn new(config: Config, target_path: PathBuf, recursive: bool, dry_run: bool) -> Self {
-        // Initialize offline-first based on config preference
-
         Self {
             state: AppState::Scanning,
             tab: Tab::Files,
@@ -121,7 +119,7 @@ impl App {
 
     pub fn start_fetching(&mut self) {
         self.state = AppState::Fetching;
-        self.status_message = "Fetching AI categorization...".to_string();
+        self.status_message = "Categorizing files...".to_string();
     }
 
     pub fn start_moving(&mut self) {

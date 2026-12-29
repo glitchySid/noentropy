@@ -74,8 +74,6 @@ async fn run_event_loop(
     config: &Config,
     undo_log: &mut UndoLog,
 ) -> Result<()> {
-    let mut online_check: Option<tokio::task::JoinHandle<std::result::Result<(), String>>> = None;
-
     loop {
         terminal.draw(|frame| draw(frame, app))?;
 
@@ -166,25 +164,6 @@ async fn run_event_loop(
             }
         }
 
-        // Poll the background online-connectivity probe (non-blocking)
-        if let Some(handle) = online_check.take() {
-            if handle.is_finished() {
-                match handle.await {
-                    Ok(Ok(())) => {
-                        app.status_message = "Online mode enabled ✓".to_string();
-                    }
-                    Ok(Err(e)) => {
-                        app.status_message = format!("Online unavailable: {}", e);
-                    }
-                    Err(_) => {
-                        app.status_message = "Online check failed".to_string();
-                    }
-                }
-            } else {
-                online_check = Some(handle);
-            }
-        }
-
         if app.should_quit {
             break;
         }
@@ -196,7 +175,6 @@ async fn run_event_loop(
 async fn fetch_organization_plan(app: &App) -> Result<OrganizationPlan> {
     let batch = app.batch.as_ref().ok_or("No files to organize")?;
 
-    // Use offline categorization
     use noentropy_files::categorize_files_offline;
     let result = categorize_files_offline(batch.filenames.clone());
     Ok(result.plan)

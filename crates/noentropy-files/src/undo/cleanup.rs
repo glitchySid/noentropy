@@ -1,5 +1,5 @@
-use noentropy_storage::undo_log::UndoLog;
 use colored::*;
+use noentropy_storage::undo_log::UndoLog;
 use std::fs;
 use std::path::Path;
 

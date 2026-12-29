@@ -1,6 +1,6 @@
+use blake3::Hasher;
 use noentropy_core::error::Result;
 use noentropy_core::models::{CacheEntry, FileMetadata, OrganizationPlan};
-use blake3::Hasher;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::fs;

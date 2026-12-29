@@ -1,5 +1,5 @@
-use noentropy_core::models::FileMoveRecord;
 use colored::*;
+use noentropy_core::models::FileMoveRecord;
 use std::path::Path;
 
 pub(super) fn display_undo_preview(records: &[FileMoveRecord], base_path: &Path) {

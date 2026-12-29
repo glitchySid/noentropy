@@ -3,8 +3,8 @@ use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::PathBuf;
 
-use noentropy_core::error::Result;
 use crate::prompt::Prompter;
+use noentropy_core::error::Result;
 
 pub fn default_categories() -> Vec<String> {
     vec![
@@ -25,7 +25,6 @@ pub struct Config {
     #[serde(default = "default_categories")]
     pub categories: Vec<String>,
 }
-
 
 impl Config {
     pub fn load() -> Result<Self> {
@@ -67,7 +66,6 @@ impl Config {
         Ok(())
     }
 
-
     pub fn get_download_folder() -> Result<PathBuf> {
         match Self::load() {
             Ok(config) => Ok(config.download_folder),
@@ -102,8 +100,6 @@ impl Config {
     }
 }
 
-
-
 pub fn get_or_prompt_download_folder() -> Result<PathBuf> {
     if let Ok(config) = Config::load()
         && !config.download_folder.as_os_str().is_empty()
@@ -128,7 +124,6 @@ pub fn get_or_prompt_download_folder() -> Result<PathBuf> {
 pub fn get_or_prompt_config() -> Result<Config> {
     let mut config = Config::load().unwrap_or_default();
     let mut needs_save = false;
-
 
     // Check download folder
     if config.download_folder.as_os_str().is_empty() || !config.download_folder.exists() {

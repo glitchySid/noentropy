@@ -17,8 +17,6 @@ fn test_config_serialization() {
     assert_eq!(config.categories, deserialized.categories);
 }
 
-
-
 #[test]
 fn test_validate_folder_path_valid() {
     let temp_dir = tempfile::tempdir().unwrap();

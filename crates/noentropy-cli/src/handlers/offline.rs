@@ -1,8 +1,8 @@
-use noentropy_core::error::Result;
-use noentropy_files::{FileBatch, categorize_files_offline, execute_move};
-use noentropy_core::models::OrganizationPlan;
-use noentropy_storage::undo_log::UndoLog;
 use colored::*;
+use noentropy_core::error::Result;
+use noentropy_core::models::OrganizationPlan;
+use noentropy_files::{FileBatch, categorize_files_offline, execute_move};
+use noentropy_storage::undo_log::UndoLog;
 use std::collections::HashMap;
 use std::path::Path;
 

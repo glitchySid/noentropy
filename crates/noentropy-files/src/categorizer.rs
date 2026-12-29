@@ -1,11 +1,10 @@
+use noentropy_core::models::{FileCategory, OrganizationPlan};
 use std::collections::HashMap;
 use std::path::Path;
 use std::sync::LazyLock;
 use string_interner::{DefaultSymbol, StringInterner};
-use noentropy_core::models::{FileCategory, OrganizationPlan};
 
 type Sym = DefaultSymbol;
-
 
 const IMAGE_EXTENSIONS: &[&str] = &[
     "jpg", "jpeg", "png", "gif", "bmp", "svg", "webp", "ico", "tiff", "tif", "raw", "heic", "heif",

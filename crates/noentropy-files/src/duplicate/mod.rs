@@ -3,10 +3,10 @@ pub mod display;
 pub mod duplicate_detector;
 pub mod types;
 
-use noentropy_settings::config::get_or_prompt_download_folder;
 pub use confirmation::{AutoConfirm, ConfirmationStrategy, StdinConfirmation};
 use display::print_duplicate_summary;
 pub use duplicate_detector::DuplicateDetector;
+use noentropy_settings::config::get_or_prompt_download_folder;
 pub use types::{DuplicateError, DuplicateSummary};
 
 pub fn execute_delete(recursive: bool) {

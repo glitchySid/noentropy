@@ -5,9 +5,9 @@ pub use undo_log::UndoLog;
 
 #[cfg(test)]
 mod tests {
-    use noentropy_core::models::{FileMoveRecord, MoveStatus};
     use super::cache::Cache;
     use super::undo_log::UndoLog;
+    use noentropy_core::models::{FileMoveRecord, MoveStatus};
     use std::path::PathBuf;
 
     #[test]

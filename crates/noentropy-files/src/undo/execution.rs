@@ -3,8 +3,8 @@ use super::confirmation::ConfirmationStrategy;
 use super::display::display_undo_preview;
 use super::types::{UndoError, UndoSummary};
 use crate::file_ops::move_file_cross_platform;
-use noentropy_storage::undo_log::UndoLog;
 use colored::*;
+use noentropy_storage::undo_log::UndoLog;
 use std::path::Path;
 
 pub fn undo_with_strategy<C: ConfirmationStrategy>(

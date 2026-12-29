@@ -1,6 +1,6 @@
+use noentropy_core::models::{FileCategory, OrganizationPlan};
 use noentropy_files::FileBatch;
 use noentropy_files::duplicate::DuplicateSummary;
-use noentropy_core::models::{FileCategory, OrganizationPlan};
 use noentropy_settings::config::Config;
 use std::path::PathBuf;
 
@@ -40,7 +40,6 @@ pub struct App {
     pub target_path: PathBuf,
     pub recursive: bool,
     pub dry_run: bool,
-
 
     // File data
     pub batch: Option<FileBatch>,

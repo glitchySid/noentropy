@@ -1,6 +1,6 @@
+use colored::*;
 use noentropy_core::error::Result;
 use noentropy_storage::undo_log::UndoLog;
-use colored::*;
 use std::path::Path;
 
 mod cleanup;

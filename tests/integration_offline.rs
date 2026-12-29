@@ -3,8 +3,8 @@
 //! These tests verify the end-to-end behavior of offline organization,
 //! including actual file moves and directory structure creation.
 
-use noentropy_files::{FileBatch, categorize_files_offline};
 use noentropy_core::models::{FileCategory, OrganizationPlan};
+use noentropy_files::{FileBatch, categorize_files_offline};
 use noentropy_storage::UndoLog;
 use std::fs::{self, File};
 use std::io::Write;

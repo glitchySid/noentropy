@@ -11,8 +11,8 @@
 //! - File reading for deep inspection
 //! - Integration between components
 
-use noentropy_files::{FileBatch, is_text_file, read_file_sample};
 use noentropy_core::models::{FileCategory, OrganizationPlan};
+use noentropy_files::{FileBatch, is_text_file, read_file_sample};
 use noentropy_storage::{Cache, UndoLog};
 use std::collections::HashMap;
 use std::fs::{self, File};

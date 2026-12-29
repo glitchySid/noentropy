@@ -1,10 +1,3 @@
-use noentropy_core::path_utils::validate_and_normalize_path;
-use noentropy_core::error::Result;
-use noentropy_files::duplicate::execute_delete_silent;
-use noentropy_files::execute_move_silent;
-use noentropy_core::models::OrganizationPlan;
-use noentropy_settings::config::Config;
-use noentropy_storage::UndoLog;
 use super::app::{App, AppState, Tab};
 use super::ui::draw;
 use crossterm::{
@@ -12,6 +5,13 @@ use crossterm::{
     execute,
     terminal::{EnterAlternateScreen, LeaveAlternateScreen, disable_raw_mode, enable_raw_mode},
 };
+use noentropy_core::error::Result;
+use noentropy_core::models::OrganizationPlan;
+use noentropy_core::path_utils::validate_and_normalize_path;
+use noentropy_files::duplicate::execute_delete_silent;
+use noentropy_files::execute_move_silent;
+use noentropy_settings::config::Config;
+use noentropy_storage::UndoLog;
 use ratatui::{Terminal, backend::CrosstermBackend};
 use std::io;
 use std::path::PathBuf;

@@ -1,12 +1,12 @@
 use crate::Args;
 use crate::Command;
 use crate::handlers::handle_offline_organization;
-use noentropy_core::path_utils::validate_and_normalize_path;
+use colored::*;
 use noentropy_core::error::Result;
+use noentropy_core::path_utils::validate_and_normalize_path;
 use noentropy_files::FileBatch;
 use noentropy_settings::config::Config;
 use noentropy_storage::undo_log::UndoLog;
-use colored::*;
 
 fn initialize_undo_log() -> Result<(UndoLog, std::path::PathBuf)> {
     const UNDO_LOG_RETENTION_SECONDS: u64 = 30 * 24 * 60 * 60;

@@ -51,8 +51,6 @@ impl Prompter {
         Err("Max retries exceeded. Please run again with a valid folder path.".into())
     }
 
-
-
     fn print_path_validation_error(path: &Path, attempts: u32) {
         let remaining = MAX_RETRIES - attempts;
         eprintln!("{} Invalid folder path.", "✗".red());
@@ -68,7 +66,6 @@ impl Prompter {
             println!("Folder path: ");
         }
     }
-
 
     pub fn validate_folder_path(path: &Path) -> bool {
         path.exists() && path.is_dir()

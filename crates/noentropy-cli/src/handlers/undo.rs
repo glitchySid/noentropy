@@ -1,9 +1,9 @@
 use crate::Command;
-use noentropy_core::path_utils::validate_and_normalize_path;
+use colored::*;
 use noentropy_core::error::Result;
+use noentropy_core::path_utils::validate_and_normalize_path;
 use noentropy_settings::config::Config;
 use noentropy_storage::undo_log::UndoLog;
-use colored::*;
 use std::path::PathBuf;
 
 pub async fn handle_undo(command: &Command, download_path: PathBuf) -> Result<()> {

@@ -3,9 +3,9 @@ use super::display::{display_plan, format_target_path};
 use super::paths::{build_target_path, ensure_directory_exists};
 use super::types::{MoveError, MoveSummary};
 use crate::file_ops::move_file_cross_platform;
+use colored::*;
 use noentropy_core::models::OrganizationPlan;
 use noentropy_storage::undo_log::UndoLog;
-use colored::*;
 use std::fs;
 use std::path::{MAIN_SEPARATOR, Path};
 

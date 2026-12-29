@@ -1,5 +1,5 @@
-use noentropy_core::models::FileCategory;
 use colored::*;
+use noentropy_core::models::FileCategory;
 use std::path::MAIN_SEPARATOR;
 
 pub(super) fn display_plan(files: &[FileCategory]) {

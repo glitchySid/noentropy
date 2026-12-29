@@ -1,6 +1,6 @@
+use colored::*;
 use noentropy_core::models::OrganizationPlan;
 use noentropy_storage::undo_log::UndoLog;
-use colored::*;
 use std::path::Path;
 
 mod confirmation;
